@@ -1,0 +1,366 @@
+/* Shared styles for all pages */
+* {
+    box-sizing: border-box;
+}
+
+/* Leave room for a scrollbar so longer pages do not shift sideways. */
+html {
+    scrollbar-gutter: stable;
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(to right, #1c2b22, #121916 25%, #121916 75%, #1c2b22);
+    color: #f1f6f2;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+    line-height: 1.2;
+}
+
+a {
+    color: #b5efc7;
+}
+
+a:focus-visible {
+    outline: 2px solid #c49d52;
+    outline-offset: 3px;
+}
+
+.wrap {
+    width: 90%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.site-header {
+    padding: 1rem 0;
+    background-color: #29463b;
+    color: white;
+}
+
+.site-title {
+    color: white;
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.site-nav {
+    background-color: #1d342a;
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav a {
+    display: block;
+    padding: 0.7rem 0;
+    color: white;
+    text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+    text-decoration: underline;
+}
+
+.site-nav a[aria-current="page"] {
+    color: #d4f8df;
+}
+
+main {
+    min-height: 60vh;
+    padding: 2rem 0 3rem;
+}
+
+h1 {
+    margin: 0 0 1rem;
+    font-size: 2.3rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+.home-pages {
+    margin-top: 2rem;
+}
+
+.home-pages h2 {
+    text-align: center;
+}
+
+.home-link {
+    display: block;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid #789583;
+    border-radius: 6px;
+    background-color: #34483e;
+    color: #f1f6f2;
+    text-decoration: none;
+    text-align: center;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+    border-color: #b5efc7;
+    background-color: #3d5a49;
+    color: white;
+}
+
+.home-link h3 {
+    font-size: 1.25rem;
+}
+
+.home-link p {
+    margin-bottom: 0;
+}
+
+.collection-section {
+    margin-top: 2rem;
+}
+
+.collection-search {
+    max-width: 600px;
+    margin: 1rem auto 0;
+}
+
+.collection-search label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: bold;
+}
+
+.collection-search p {
+    margin: 0.4rem 0 0;
+    color: #c2d1c6;
+    font-size: 0.9rem;
+}
+
+.full-collection {
+    max-width: 900px;
+    margin: 2.5rem auto 0;
+}
+
+.full-collection h2 {
+    margin-bottom: 0.25rem;
+    text-align: center;
+}
+
+.collection-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.collection-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.collection-tabs button {
+    min-width: 90px;
+}
+
+#sort-button {
+    min-width: 170px;
+}
+
+.collection-tabs button[aria-selected="true"] {
+    background: #356b4d;
+    color: white;
+}
+
+.btn-outline-success {
+    color: #d4f8df;
+    border-color: #a1c7a9;
+}
+
+.btn-outline-success:hover,
+.btn-outline-success:focus-visible {
+    background-color: #356b4d;
+    border-color: #d4f8df;
+    color: white;
+}
+
+.btn-success {
+    background-color: #356b4d;
+    border-color: #a1c7a9;
+}
+
+.form-control {
+    background-color: #1a2920;
+    border-color: #91ad98;
+    color: #f1f6f2;
+}
+
+.form-control::placeholder {
+    color: #c2d1c6;
+}
+
+#card-table {
+    margin-top: 1.5rem;
+    border-color: #789583;
+}
+
+#card-table a {
+    text-decoration: none;
+}
+
+#card-table a:hover {
+    color: #d4f8df;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.page-jump {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.page-jump input {
+    width: 4.5rem;
+}
+
+.pagination[hidden] {
+    display: none;
+}
+
+/* Three cards across on large screens; one across on small screens. */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+/* The same card style is used for Collection and Looking For. */
+.card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: 1.2rem;
+    background-color: #34483e;
+    border: 1px solid #789583;
+    border-radius: 6px;
+    color: #f1f6f2;
+}
+
+.card img {
+    display: block;
+    max-width: 100%;
+    max-height: 380px;
+}
+
+.wish-card,
+.showcase-card {
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+.wish-card img,
+.showcase-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+}
+
+.wish-card h2,
+.showcase-card h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.wish-card h2 a,
+.showcase-card h3 a {
+    text-decoration: none;
+}
+
+.wish-card h2 a:hover,
+.showcase-card h3 a:hover {
+    color: #d4f8df;
+}
+
+.wish-card p,
+.showcase-card p {
+    margin: 0;
+}
+
+.callout {
+    margin-top: 1.5rem;
+    background-color: #2c4938;
+    border-color: #789583;
+    color: #f1f6f2;
+}
+
+.trade-form {
+    max-width: 640px;
+    margin: 0 auto;
+    background-color: #34483e;
+    border: 1px solid #789583;
+}
+
+footer {
+    padding: 1.2rem 0;
+    background-color: #1d342a;
+    color: white;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+footer a {
+    color: white;
+}
+
+/* Tablet: give the card images more room. */
+@media (max-width: 900px) {
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phone: stack the content and show two navigation links per row. */
+@media (max-width: 600px) {
+    .site-nav ul {
+        gap: 0;
+    }
+
+    .site-nav li {
+        width: 50%;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+}
